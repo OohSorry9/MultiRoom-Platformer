@@ -1,10 +1,11 @@
 class Sprite {
-    constructor({ position, imageSrc, frameRate = 1, animations, loop = true }) {
+    constructor({ position, imageSrc, frameRate = 1, animations, loop = true, autoplay = true }) {
         this.position = position
         this.image = new Image()
         this.image.src = imageSrc
         this.loaded = false
         this.loop = loop
+        this.autoplay = autoplay
 
 
         this.image.onload = () => {
@@ -56,7 +57,12 @@ class Sprite {
         this.updateFrames()
     }
 
+    play(){
+        this.autoplay = true;
+    }
+
     updateFrames() {
+        if(!this.autoplay) return
         this.elapsedFrames++
 
         if (this.elapsedFrames % this.frameBuffer === 0) {

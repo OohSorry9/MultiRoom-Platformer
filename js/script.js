@@ -33,6 +33,12 @@ const player = new Player({
             loop: true,
             imageSrc: "./assets/king/runLeft.png"
         },
+        enterDoor:{
+            frameRate: 8,
+            frameBuffer: 5,
+            loop: false,
+            imageSrc: "./assets/king/enterDoor.png"
+        }
                 
     }
 })
@@ -48,11 +54,12 @@ const doors = [
     new Sprite({
         position: {
             x: 750,
-            y: 275
+            y: 270
         },
         imageSrc: "./assets/doorOpen.png",
         frameRate: 5,
         loop: false,
+        autoplay: false
     })
 ]
 
@@ -60,14 +67,15 @@ function animate() {
     requestAnimationFrame(animate);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     backgroundLevel1.draw()
-    handleInput()
+    player.handleInput()
             doors.forEach((door) =>{
         door.draw()
+    // player.debugHitbox()
     player.update();
     // collisionBlocks.forEach((block) =>{
     //     // block.draw()
     // })
-
+    console.log(calcDistance(player,doors[0]))
     })
 }
 

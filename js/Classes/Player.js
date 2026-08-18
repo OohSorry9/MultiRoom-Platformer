@@ -44,10 +44,10 @@ class Player extends Sprite {
     debugHitbox(){
             ctx.fillStyle = "red"
         ctx.fillRect(
-            this.hitbox.position.x,
-            this.hitbox.position.y,
-            this.hitbox.width,
-            this.hitbox.height
+            this.position.x,
+            this.position.y,
+            this.width,
+            this.height
         )
     }
 
@@ -109,6 +109,28 @@ class Player extends Sprite {
 
     }
 
+     handleInput(){
+
+        if(this.preventInput) return;
+   this.velocity.x = 0
+
+    if(keys.right.isPressed) {
+       this.switchSprite('runRight')
+       this.velocity.x =this.moveSpeed
+       this.lastDirection = "right"
+    }
+
+    else if(keys.left.isPressed) {
+       this.switchSprite('runLeft')
+       this.velocity.x = -player.moveSpeed
+       this.lastDirection = "left"
+    } else {
+        if(player.lastDirection === 'left') this.switchSprite('idleLeft')
+        if(player.lastDirection === 'right') this.switchSprite('idleRight')
+
+    }
+
+}
     applyGravity() {
         this.velocity.y += this.gravity
         this.position.y += this.velocity.y

@@ -14,6 +14,23 @@ window.addEventListener("keydown", (event)=>{
 
     switch(event.keyCode){
         case 87: // w key
+        for(let i=0; i< doors.length; i++){
+            const door = doors[i];
+            if(
+                player.hitbox.position.x + player.hitbox.width <= door.position.x + door.width &&
+                player.hitbox.position.x >= door.position.x &&
+                player.hitbox.position.y + player.hitbox.height >= door.position.y &&
+                player.hitbox.position.y <= door.position.y + door.height 
+            )
+            {   
+                player.velocity.x =0;
+                player.velocity.y = 0;
+                player.preventInput = true;
+                player.switchSprite('enterDoor')
+                return;
+            }
+        }
+
             if(player.velocity.y === 0) player.velocity.y -= player.jumpHeight
             break;
         case 65: // a key
@@ -36,29 +53,27 @@ window.addEventListener("keyup", (event)=>{
         case 68: // d key
         keys.right.isPressed = false
             break;
+        case 87:         
+        for(let i=0; i< doors.length; i++){
+            const door = doors[i];
+            if(
+                player.hitbox.position.x + player.hitbox.width <= door.position.x + door.width &&
+                player.hitbox.position.x >= door.position.x &&
+                player.hitbox.position.y + player.hitbox.height >= door.position.y &&
+                player.hitbox.position.y <= door.position.y + door.height 
+            )
+            {
+                player.velocity.x =0;
+                player.velocity.y = 0;
+                player.preventInput = true;
+                player.switchSprite('idleRight')
+                return;
+            }
+        }
     }
     
 })
 
 
 
-function handleInput(){
-    player.velocity.x = 0
 
-    if(keys.right.isPressed) {
-        player.switchSprite('runRight')
-        player.velocity.x = player.moveSpeed
-        player.lastDirection = "right"
-    }
-
-    else if(keys.left.isPressed) {
-        player.switchSprite('runLeft')
-        player.velocity.x = -player.moveSpeed
-        player.lastDirection = "left"
-    } else {
-        if(player.lastDirection === 'left')  player.switchSprite('idleLeft')
-        if(player.lastDirection === 'right')  player.switchSprite('idleRight')
-
-    }
-
-}
